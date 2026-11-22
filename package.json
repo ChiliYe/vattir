@@ -1,0 +1,53 @@
+{
+  "name": "vattir",
+  "version": "0.1.0",
+  "description": "A desktop application framework built on Tauri.",
+  "license": "MIT",
+  "author": "ChiliYe",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ChiliYe/vattir.git"
+  },
+  "homepage": "https://github.com/ChiliYe/vattir#readme",
+  "bugs": {
+    "url": "https://github.com/ChiliYe/vattir/issues"
+  },
+  "keywords": [
+    "tauri",
+    "desktop",
+    "application-framework"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "files": [
+    "index.html",
+    "src",
+    "src-tauri/build.rs",
+    "src-tauri/capabilities",
+    "src-tauri/Cargo.lock",
+    "src-tauri/Cargo.toml",
+    "src-tauri/src",
+    "src-tauri/tauri.conf.json",
+    "tsconfig.json",
+    "vite.config.ts"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.0.0",
+    "vite": "^7.0.0"
+  }
+}
