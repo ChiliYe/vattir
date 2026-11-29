@@ -8,7 +8,7 @@ Vite 会将此目录下的 TypeScript
 公开注入，再执行本地私有注入；同一目录下按模块路径排序，支持异步函数。
 
 ```ts
-import type { InjectionContext } from "../../src/lib/injections";
+import type { InjectionContext } from "../../src/lib";
 
 export default function inject({ app }: InjectionContext): void {
   app.dataset.exampleInjection = "loaded";

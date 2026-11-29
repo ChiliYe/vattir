@@ -27,6 +27,16 @@ const MANAGED_PATHS = [
   "tsconfig.json",
   "vite.config.ts",
 ];
+const OBSOLETE_PATHS = [
+  "inject/public/log.ts",
+  "src/injections.ts",
+  "src/lib/injections.ts",
+  "src/lib/log.ts",
+  "src/platform/log/tauri.ts",
+  "src/platform/log/web.ts",
+  "src-tauri/lib/log.rs",
+  "src-tauri/lib/resources.rs",
+];
 
 function printHelp() {
   console.log(`Vattir project scaffolding
@@ -115,6 +125,17 @@ function copyScaffoldFile(projectRoot, relativePath, { mergeIgnore = false } = {
     fs.copyFileSync(sourcePath, targetPath);
   }
   return hashFile(targetPath);
+}
+
+function removeEmptyParents(projectRoot, filePath) {
+  const projectPath = path.resolve(projectRoot);
+  let directory = path.dirname(path.join(projectPath, filePath));
+
+  while (directory.startsWith(`${projectPath}${path.sep}`)) {
+    if (fs.readdirSync(directory).length > 0) break;
+    fs.rmdirSync(directory);
+    directory = path.dirname(directory);
+  }
 }
 
 function desiredPackageSections() {
@@ -220,6 +241,32 @@ function updateProject(projectRoot, { force, install }) {
     if (!files[relativePath]) files[relativePath] = sourceHash;
   }
 
+  let removed = 0;
+  for (const relativePath of OBSOLETE_PATHS) {
+    const targetPath = path.join(projectRoot, relativePath);
+    if (!fs.existsSync(targetPath)) {
+      delete files[relativePath];
+      continue;
+    }
+
+    const isUnmodifiedFile =
+      fs.statSync(targetPath).isFile() &&
+      files[relativePath] !== undefined &&
+      files[relativePath] === hashFile(targetPath);
+    if (force || isUnmodifiedFile) {
+      if (!fs.statSync(targetPath).isFile()) {
+        conflicts.push(relativePath);
+        continue;
+      }
+      fs.unlinkSync(targetPath);
+      removeEmptyParents(projectRoot, relativePath);
+      delete files[relativePath];
+      removed += 1;
+    } else {
+      conflicts.push(relativePath);
+    }
+  }
+
   const packageSections = desiredPackageSections();
   const previousPackage = previous.package || {};
   const packageConflicts = [];
@@ -243,7 +290,7 @@ function updateProject(projectRoot, { force, install }) {
 
   fs.writeFileSync(packagePath, `${JSON.stringify(projectPackage, null, 2)}\n`);
   writeManifest(projectRoot, files, previousPackage);
-  console.log(`Updated ${changed} Vattir scaffold file(s).`);
+  console.log(`Updated ${changed} Vattir scaffold file(s); removed ${removed} obsolete file(s).`);
 
   if (conflicts.length || packageConflicts.length) {
     console.warn("Preserved locally modified files/settings:");

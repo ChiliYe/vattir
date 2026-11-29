@@ -1,5 +1,5 @@
 import "./style.css";
-import getInjections, { type InjectionContext } from "./lib/injections";
+import { getInjections, registerDefaultLogProvider, type InjectionContext } from "./lib";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 
@@ -10,6 +10,8 @@ if (!app) {
 app.textContent = "Vattir";
 
 const context: InjectionContext = { app };
+
+registerDefaultLogProvider();
 
 getInjections()
   .then(async (injections) => {

@@ -88,7 +88,7 @@ npm run tauri build
 - `inject/private/`：本地私有注入模块；Git 忽略其中的内容，保留目录说明。
 
 注入模块以 TypeScript 编写，默认导出接收 `InjectionContext` 的函数。应用启动时会
-通过 `src/lib/injections.ts` 中默认导出的异步 `getInjections()` 动态加载，并依次运行
+通过 `src/lib/injections/` 中默认导出的异步 `getInjections()` 动态加载，并依次运行
 公开和私有模块；同一目录下按路径排序。也可使用 `@inject/public/*` 和
 `@inject/private/*` 别名导入模块。详见对应目录及 `src/lib/README.md`。
 
@@ -100,10 +100,18 @@ npm run tauri build
 
 ### Rust 库
 
-框架 Rust 库放在 `src-tauri/lib/`，并通过 `src-tauri/src/lib.rs` 暴露为 `lib`
-模块。在 crate 内其他 Rust 文件中可使用 `crate::lib::resources::read_resource`
-导入；新增模块时，在 `src-tauri/lib/mod.rs` 中添加 `pub mod` 声明。详见
+框架 Rust 库放在 `src-tauri/lib/`，类型集中于 `types/`，功能按目录组织，例如日志在
+`log/`、附加资源在 `resources/`。通过 `src-tauri/src/lib.rs` 暴露为 `lib` 模块，
+crate 内可使用 `crate::lib::resources::read_resource` 导入。新增模块时，在对应的
+`mod.rs` 中添加 `pub mod` 声明。详见
 [src-tauri/lib/README.md](src-tauri/lib/README.md)。
+
+### 日志
+
+跨平台日志 API 和 `IConsole`/`LogProvider` 类型集中在 `src/lib/types/` 与
+`src/lib/log/`。应用通过 `openLogFile()` 获取日志实例；默认 Tauri/Web provider 位于
+`src/lib/log/providers/`，由框架入口根据运行环境注册。私有注入也可以注册替代实现。
+Tauri 日志写入应用数据目录下的 `Logs/`。
 
 ### 许可证
 

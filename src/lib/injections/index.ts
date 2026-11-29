@@ -1,21 +1,12 @@
-export interface InjectionContext {
-  app: HTMLDivElement;
-}
-
-export type Injection = (context: InjectionContext) => void | Promise<void>;
-
-export interface LoadedInjection {
-  path: string;
-  run: Injection;
-}
+import type { Injection, InjectionContext, LoadedInjection } from "../types/injection";
 
 type InjectionLoaderMap = Record<string, () => Promise<Injection>>;
 
-const publicInjectionLoaders = import.meta.glob<Injection>("../../inject/public/**/*.ts", {
+const publicInjectionLoaders = import.meta.glob<Injection>("../../../inject/public/**/*.ts", {
   import: "default",
 });
 
-const privateInjectionLoaders = import.meta.glob<Injection>("../../inject/private/**/*.ts", {
+const privateInjectionLoaders = import.meta.glob<Injection>("../../../inject/private/**/*.ts", {
   import: "default",
 });
 
