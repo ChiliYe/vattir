@@ -21,6 +21,9 @@
   "bundle": {
     "active": true,
     "targets": "all",
-    "icon": []
+    "icon": [],
+    "resources": {
+      "../resources/": "resources/"
+    }
   }
 }

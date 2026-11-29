@@ -1,4 +1,5 @@
 import "./style.css";
+import getInjections, { type InjectionContext } from "./lib/injections";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 
@@ -7,3 +8,16 @@ if (!app) {
 }
 
 app.textContent = "Vattir";
+
+const context: InjectionContext = { app };
+
+getInjections()
+  .then(async (injections) => {
+    for (const injection of injections) {
+      await injection.run(context);
+    }
+  })
+  .catch((error: unknown) => {
+    console.error("Failed to load or run injection modules:", error);
+    app.textContent = "Vattir initialization failed";
+  });

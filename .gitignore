@@ -6,3 +6,7 @@ src-tauri/target
 !.env.example
 .DS_Store
 /.nvim-session.vim
+/inject/private/**
+!/inject/private/
+!/inject/private/**/
+!/inject/private/README.md

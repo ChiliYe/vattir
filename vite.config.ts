@@ -1,8 +1,15 @@
 import { defineConfig } from "vite";
+import { fileURLToPath, URL } from "node:url";
 
 const host = process.env.TAURI_DEV_HOST;
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      "@inject/public": fileURLToPath(new URL("./inject/public", import.meta.url)),
+      "@inject/private": fileURLToPath(new URL("./inject/private", import.meta.url)),
+    },
+  },
   clearScreen: false,
   server: {
     port: 1420,
