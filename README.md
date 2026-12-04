@@ -12,11 +12,26 @@ Vattir(Vite+Animation+typescript+TaurI+Rust)，瑞典语中含义为⌈水⌋，
 
 ### 榫卯抽象
 
-Vattier通过开发时ruleset机制，将api的类型集中到一起，只提供类型和基础实现
+Vattier 通过开发时 ruleset 机制集中定义 API 类型和基础实现，再由不同平台或项目
+提供具体实现。
 
-这种方式允许开发者根据自己的技术栈组合不同的实现
+这种方式允许开发者根据自己的技术栈组合不同的实现。
 
-彼此分开却又相互依赖、松散却又健壮，这就是榫卯的特点
+彼此分开却又相互依赖、松散却又健壮，这就是榫卯的特点。
+
+新增或调整框架插口（公共 API、类型、注入上下文、平台 Provider、Tauri command 等）
+时，必须同步更新对应模块文档，并说明如何新增模块或接入替代实现。目录与职责索引：
+
+| 内容 | 位置 | 接入说明 |
+| --- | --- | --- |
+| TypeScript 类型、注入加载与框架 API | `src/lib/` | [src/lib/README.md](src/lib/README.md) |
+| 跨功能共享 TypeScript 类型 | `src/lib/types/` | [src/lib/types/README.md](src/lib/types/README.md) |
+| 公开/私有注入 | `inject/public/`、`inject/private/` | [inject/public/README.md](inject/public/README.md)、[inject/private/README.md](inject/private/README.md) |
+| Tauri 附加资源 | `resources/` | [resources/README.md](resources/README.md) |
+| Rust 类型、功能模块与 Tauri commands | `src-tauri/lib/` | [src-tauri/lib/README.md](src-tauri/lib/README.md) |
+
+已有插口的模块新增方法也应以对应文档为准；若代码接口发生变化，应一并修正示例、
+接入步骤和本索引，避免文档与实际实现脱节。
 
 ### 生成器动画
 
@@ -82,7 +97,9 @@ npx vattir update
 npm run tauri build
 ```
 
-### 注入模块
+### vattir框架功能
+
+#### 注入模块
 
 - `inject/public/`：可提交到 Git 的公开注入模块。
 - `inject/private/`：本地私有注入模块；Git 忽略其中的内容，保留目录说明。
@@ -92,13 +109,13 @@ npm run tauri build
 公开和私有模块；同一目录下按路径排序。也可使用 `@inject/public/*` 和
 `@inject/private/*` 别名导入模块。详见对应目录及 `src/lib/README.md`。
 
-### 附加资源
+#### 附加资源
 
 将需要随桌面应用分发的文件放入根目录 `resources/`。Tauri 会把它们打包到应用
 附加资源目录。前端可以通过 `read_resource` 命令读取，Rust 侧可使用 Tauri
 `BaseDirectory::Resource` 路径解析器。详见 [resources/README.md](resources/README.md)。
 
-### Rust 库
+#### Rust 库
 
 框架 Rust 库放在 `src-tauri/lib/`，类型集中于 `types/`，功能按目录组织，例如日志在
 `log/`、附加资源在 `resources/`。通过 `src-tauri/src/lib.rs` 暴露为 `lib` 模块，
@@ -106,7 +123,7 @@ crate 内可使用 `crate::lib::resources::read_resource` 导入。新增模块�
 `mod.rs` 中添加 `pub mod` 声明。详见
 [src-tauri/lib/README.md](src-tauri/lib/README.md)。
 
-### 日志
+#### 日志
 
 跨平台日志 API 和 `IConsole`/`LogProvider` 类型集中在 `src/lib/types/` 与
 `src/lib/log/`。应用通过 `openLogFile()` 获取日志实例；默认 Tauri/Web provider 位于
