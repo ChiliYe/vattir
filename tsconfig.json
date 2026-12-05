@@ -29,6 +29,10 @@
   },
   "include": [
     "src",
+    "tests",
+    "resources/i18n",
+    "inject/public/i18n",
+    "inject/private/i18n",
     "vite.config.ts"
   ]
 }

@@ -26,6 +26,7 @@ Vattier 通过开发时 ruleset 机制集中定义 API 类型和基础实现，�
 | --- | --- | --- |
 | TypeScript 类型、注入加载与框架 API | `src/lib/` | [src/lib/README.md](src/lib/README.md) |
 | 跨功能共享 TypeScript 类型 | `src/lib/types/` | [src/lib/types/README.md](src/lib/types/README.md) |
+| i18n 入口与语言文件合并 | `src/lib/i18n/`、`resources/i18n/`、`inject/*/i18n/` | [src/lib/i18n/README.md](src/lib/i18n/README.md) |
 | 公开/私有注入 | `inject/public/`、`inject/private/` | [inject/public/README.md](inject/public/README.md)、[inject/private/README.md](inject/private/README.md) |
 | Tauri 附加资源 | `resources/` | [resources/README.md](resources/README.md) |
 | Rust 类型、功能模块与 Tauri commands | `src-tauri/lib/` | [src-tauri/lib/README.md](src-tauri/lib/README.md) |
@@ -114,6 +115,14 @@ npm run tauri build
 将需要随桌面应用分发的文件放入根目录 `resources/`。Tauri 会把它们打包到应用
 附加资源目录。前端可以通过 `read_resource` 命令读取，Rust 侧可使用 Tauri
 `BaseDirectory::Resource` 路径解析器。详见 [resources/README.md](resources/README.md)。
+
+#### 国际化（i18n）
+
+主语言文件放在 `resources/i18n/<locale>/<namespace>.ts`，公开或本地补充翻译分别放在
+`inject/public/i18n/` 与 `inject/private/i18n/`。统一使用非 React 的
+`src/lib/i18n` 默认导入入口，语言模块会动态导入；`t()` 的命名空间、翻译键和插值
+参数均提供类型检查。
+详细结构、合并优先级和扩展方法见 [i18n 接入文档](src/lib/i18n/README.md)。
 
 #### Rust 库
 

@@ -1,5 +1,10 @@
 import "./style.css";
-import { getInjections, registerDefaultLogProvider, type InjectionContext } from "./lib";
+import {
+  getInjections,
+  i18n,
+  registerDefaultLogProvider,
+  type InjectionContext,
+} from "./lib";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 
@@ -13,13 +18,17 @@ const context: InjectionContext = { app };
 
 registerDefaultLogProvider();
 
-getInjections()
+void i18n.ready
+  .then(() => {
+    app.textContent = i18n.t("common", "app.title");
+    return getInjections();
+  })
   .then(async (injections) => {
     for (const injection of injections) {
       await injection.run(context);
     }
   })
   .catch((error: unknown) => {
-    console.error("Failed to load or run injection modules:", error);
+    console.error("Failed to initialize the application:", error);
     app.textContent = "Vattir initialization failed";
   });

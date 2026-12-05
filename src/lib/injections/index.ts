@@ -2,13 +2,15 @@ import type { Injection, InjectionContext, LoadedInjection } from "../types/inje
 
 type InjectionLoaderMap = Record<string, () => Promise<Injection>>;
 
-const publicInjectionLoaders = import.meta.glob<Injection>("../../../inject/public/**/*.ts", {
-  import: "default",
-});
+const publicInjectionLoaders = import.meta.glob<Injection>(
+  ["../../../inject/public/**/*.ts", "!../../../inject/public/i18n/**/*.ts"],
+  { import: "default" },
+);
 
-const privateInjectionLoaders = import.meta.glob<Injection>("../../../inject/private/**/*.ts", {
-  import: "default",
-});
+const privateInjectionLoaders = import.meta.glob<Injection>(
+  ["../../../inject/private/**/*.ts", "!../../../inject/private/i18n/**/*.ts"],
+  { import: "default" },
+);
 
 async function loadScope(loaders: InjectionLoaderMap): Promise<LoadedInjection[]> {
   const entries = Object.entries(loaders).sort(([left], [right]) => left.localeCompare(right));

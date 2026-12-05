@@ -21,3 +21,7 @@ export default function configureLocalFeature({ app }: InjectionContext): void {
 
 无需修改加载器或手工注册。模块会在所有公开注入之后按路径顺序运行。由于目录内容
 被 Git 忽略，本地模块不会提交到远程；需要和团队共享的模块应放在 `inject/public/`。
+
+本地语言补丁放在 `inject/private/i18n/<locale>/<namespace>.ts`，通过默认导出翻译对象，
+覆盖同语言资源和公开注入中的对应条目。语言模块会被打包进前端，不要在其中存放密钥
+或其他敏感信息。

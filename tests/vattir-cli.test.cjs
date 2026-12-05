@@ -54,6 +54,9 @@ test("init adds the Vattir scaffold and preserves existing Vite ignore rules", (
   assert.ok(fs.existsSync(path.join(projectRoot, "src-tauri", "lib", "types", "log.rs")));
   assert.ok(fs.existsSync(path.join(projectRoot, "src", "lib", "types", "injection.ts")));
   assert.ok(fs.existsSync(path.join(projectRoot, "src", "lib", "log", "providers", "tauri.ts")));
+  assert.ok(fs.existsSync(path.join(projectRoot, "src", "lib", "i18n", "index.ts")));
+  assert.ok(fs.existsSync(path.join(projectRoot, "resources", "i18n", "zh-CN", "common.ts")));
+  assert.ok(fs.existsSync(path.join(projectRoot, "inject", "public", "i18n", "zh-CN", "common.ts")));
   assert.equal(fs.existsSync(path.join(projectRoot, "src", "platform")), false);
   assert.ok(fs.existsSync(path.join(projectRoot, "inject", "private", "README.md")));
   assert.ok(fs.existsSync(path.join(projectRoot, ".vattir", "manifest.json")));

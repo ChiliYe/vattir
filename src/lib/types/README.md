@@ -18,3 +18,7 @@ export interface StorageProvider {
 ```
 
 不要把平台实现放在 `types/` 中；类型定义应描述契约，不依赖浏览器或 Tauri 运行时。
+
+i18n 类型定义位于 `i18n.ts`，翻译键根据 `resources/i18n/zh-CN/common.ts` 推导。新增或
+修改 i18n 类型时，同步更新 [i18n 接入文档](../i18n/README.md) 中的导入方式、
+类型扩展方法和示例。
